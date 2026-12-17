@@ -56,7 +56,7 @@ def verify_doi_crossref(doi: str, timeout: int = 8) -> Dict[str, Any]:
     url = f"https://api.crossref.org/works/{urllib.parse.quote(doi, safe='')}"
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "hans_ai_check/1.0 (https://github.com/lisihan123/hans_ai_check; academic self-audit)"},
+        headers={"User-Agent": "hans_ai_check/1.0 (https://github.com/hansli-study/hans_ai_check; academic self-audit)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:

@@ -4,7 +4,7 @@
 
 把下面这句话发给 **ChatGPT、Claude、Gemini、豆包、WorkBuddy** 或你正在使用的 Agent：
 
-> 安装 GitHub 上的 lisihan123/hans_ai_check
+> 安装 GitHub 上的 hansli-study/hans_ai_check
 
 安装完成后，直接上传你的 `.docx` 作业并说：
 

@@ -10,11 +10,11 @@
 
 把下面这句话直接发给你正在使用的 AI 或 Agent（也可以直接截图发过去）：
 
-> 安装 GitHub 上的 lisihan123/hans_ai_check
+> 安装 GitHub 上的 hansli-study/hans_ai_check
 
 安装完成后，把你准备提交的 `.docx` 作业发给它，说一句「用 `hans_ai_check` 自查这篇作业」即可开始使用。
 
-> 命令行一键安装：`npx skills add lisihan123/hans_ai_check`  
+> 命令行一键安装：`npx skills add hansli-study/hans_ai_check`  
 > 如 AI 工具暂不支持联网读 GitHub，可使用 [`PROMPT.md`](./PROMPT.md) 中的离线备用提示词。
 
 ---
