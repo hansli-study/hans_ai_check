@@ -634,31 +634,31 @@ def render_markdown_report(report: Dict[str, Any]) -> str:
     lines.append("")
 
     # Step 1
-    lines.append("## 一、标点符号与不可见字符体检（需核实，非直接铁证）")
+    lines.append("## 一、标点符号与隐藏字符体检（大白话解读 · 需核实来源）")
     lines.append("")
-    lines.append(f"- **em dash (`—` U+2014)**：`{typo['em_dash_count']}` 处（约 `{typo['em_dash_per_1k_words']}` 处 / 千词）")
-    lines.append(f"- **en dash (`–` U+2013)**：`{typo['en_dash_count']}` 处")
+    lines.append(f"- **长破折号（`—`）**：`{typo['em_dash_count']}` 处（约 `{typo['em_dash_per_1k_words']}` 处 / 千词）" + (" → **⚠️ 高频出现！普通英文键盘直接打不出长破折号，很多时候是 AI 生成，请核实是否为 Word 自动转换**" if typo["em_dash_count"] >= 3 else ""))
+    lines.append(f"- **短破折号 / 连接号（`–`）**：`{typo['en_dash_count']}` 处（对比键盘手打普通短横杠 `-`）")
     lines.append(
-        f"- **撇号（Apostrophe）**：印刷体弯撇号 `’` `{typo['curly_apostrophe_count']}` 处 ｜ 直撇号 `'` `{typo['straight_apostrophe_count']}` 处"
-        + (" → **⚠️ 检测到直/弯撇号混用**（常见于不同软件或网页之间复制拼接，建议核实并统一）" if typo["apostrophe_mixed"] else " → 格式统一")
+        f"- **弯撇号与直撇号**：印刷体弯撇号 `’` `{typo['curly_apostrophe_count']}` 处 ｜ 键盘直撇号 `'` `{typo['straight_apostrophe_count']}` 处"
+        + (" → **⚠️ 检测到弯/直撇号混用**（常见于不同软件或网页之间复制拼接，建议核实并统一）" if typo["apostrophe_mixed"] else " → 格式统一")
     )
     lines.append(
-        f"- **双引号（Quotes）**：弯引号 `“”` `{typo['curly_quote_count']}` 处 ｜ 直引号 `\"\"` `{typo['straight_quote_count']}` 处"
-        + (" → **⚠️ 检测到直/弯引号混用**" if typo["quote_mixed"] else " → 格式统一")
+        f"- **弯引号与直引号**：弯引号 `“”` `{typo['curly_quote_count']}` 处 ｜ 直引号 `\"\"` `{typo['straight_quote_count']}` 处"
+        + (" → **⚠️ 检测到弯/直引号混用**" if typo["quote_mixed"] else " → 格式统一")
     )
     if typo["invisible_counts"]:
-        lines.append("- **⚠️ 检测到隐藏 / 非常规 Unicode 字符**：")
+        lines.append("- **⚠️ 检测到隐藏 / 非常规空白字符**：")
         for k, v in typo["invisible_counts"].items():
             lines.append(f"  - `{k}`：`{v}` 处")
     else:
-        lines.append("- **隐藏 / 非常规 Unicode 字符**：未检出（正常）")
+        lines.append("- **隐藏 / 非常规空白字符**：未检出（正常）")
 
     lines.append("")
-    lines.append("> **审查边界提示**：Microsoft Word 和 Google Docs 的自动排版（AutoFormat / Smart Quotes）默认就会把直撇号转为印刷体弯撇号、把连字符转为破折号。因此标点特征需要具体核实来源，本身不能直接证明未经授权使用 AI；但若出现直/弯符号混用或大量窄不间断空格（`U+202F`）/零宽字符，容易在人工初筛时触发怀疑。")
+    lines.append("> **为什么要核实这些标点？** 普通英文键盘和常规输入法上没有「长破折号（`—`）」按键，手打一般只有普通短横杠（`-`），而主流 AI 写英文论文时特别爱大量使用长破折号。不过 Microsoft Word 和 Google Docs 的自动排版功能也会把连敲两个短横杠自动转成长破折号、把直撇号自动转成弯撇号。因此单凭标点不能直接定罪，但交作业前务必核实每一处长破折号和弯/直混用的来源，避免无谓怀疑。")
     lines.append("")
 
     if typo["em_dash_samples"]:
-        lines.append("**em dash 位置抽样（前 5 处）**：")
+        lines.append("**长破折号（`—`）位置抽样（前 5 处）**：")
         for s in typo["em_dash_samples"][:5]:
             lines.append(f"- 第 {s['paragraph']} 段：`{s['snippet']}`")
         lines.append("")
