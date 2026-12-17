@@ -1,6 +1,6 @@
 ---
 name: hans_ai_check
-description: 留学生论文/作业提交前 AI 痕迹与 Word 文件底层记录自查 Skill（hans_ai_check）。按主流高校学术诚信真实审查逻辑，四步检查标点与隐藏字符（em dash/en dash/印刷体弯撇号）、语言风格与既往作业基线差异、Word 底层样式表与网页粘贴残留（如 claude-response、Normal (Web)、utm_source 追踪链接）、参考文献真实性，并在报告末尾固定输出 Word 核心元数据（作者、最后修改者、文件创建时间、文件修改时间）。适用于学生交作业前合规自查、排查误判风险与准备写作过程留证。
+description: 基于上千+真实留学生 AI 学术诚信指控案例总结的作业提交前自查 Skill（hans_ai_check）。按主流高校真实审查逻辑，四步检查标点与隐藏字符（em dash/en dash/印刷体弯撇号）、语言风格与既往作业基线差异、Word 底层样式表与网页粘贴残留（如 claude-response、Normal (Web)、utm_source 追踪链接）、参考文献真实性，并在报告末尾固定输出 Word 核心元数据（作者、最后修改者、文件创建时间、文件修改时间）。适用于学生交作业前合规自查、排查误判风险与准备写作过程留证。
 ---
 
 # `hans_ai_check` — 留学生作业 AI 痕迹与底层记录自查 Skill

@@ -1,7 +1,7 @@
 # `hans_ai_check` — 留学生作业 AI 痕迹与 Word 底层记录自查工具
 
-> 按主流高校学术诚信真实审查逻辑打造的开源自查 Skill & 通用提示词。  
-> **支持 Agent Skill 一键安装**、**ChatGPT / Claude / Gemini 提示词直用**、以及 **纯 Python 零依赖本地运行**。
+> 基于 **上千+ 真实留学生 AI 学术诚信指控案例** 总结的开源自查 Skill & 极简提示词。  
+> **手机截图就能发给 ChatGPT / Claude / Gemini 自查**，也支持 **Agent Skill 一键安装** 与 **纯 Python 零依赖本地运行**。
 
 ---
 
@@ -22,11 +22,18 @@
 
 ## 三种使用方式（任选其一）
 
-### 方式一：给 ChatGPT / Claude / Gemini 用（零代码，最适合所有留学生）
+### 方式一：截图发给 ChatGPT / Claude / Gemini（零代码，10 秒上手）
 
-1. 打开本仓库的 **[`PROMPT.md`](./PROMPT.md)**，复制「中文版通用提示词」或「English Universal Prompt」；
-2. 打开 **ChatGPT / Claude / Gemini**，上传你准备提交的 **`.docx` 作业原文件**（可选同时上传 1 篇你以前写过的作业做个人写作基线对比）；
-3. 粘贴提示词发送，直接拿到完整四步体检报告 + 末尾《Word 文件元数据体检表》+ 5 道模拟约谈（Viva）自测题。
+直接**截图下面极简提示词**（完整中英版见 [`PROMPT.md`](./PROMPT.md)），连同你准备提交的 **`.docx` 作业原文件** 一起发给 **ChatGPT / Claude / Gemini** 即可：
+
+```text
+请用 Python 解压分析我上传的 .docx 作业，按高校查 AI 逻辑做交前自查（只诊断不改写）：
+1. 标点与隐藏字符：统计 em dash(—)、en dash(–)、弯/直撇号是否混用、零宽字符与窄空格(U+202F)，说明哪些属 Word 自动排版；
+2. 语言风格：标出句长过于均匀或高频 AI 套话段落（如我附了旧作业，对比文风是否突变）；
+3. Word 底层样式残留：扫描 word/styles.xml、document.xml 与超链接，重点排查 claude-response、font-claude-response、Normal (Web)、异常底纹及 utm_source=chatgpt.com；
+4. 参考文献：标出疑似缺项/可疑引用，并出 3 道口头核验(Viva)自测题；
+5. 报告末尾必须输出 Word 元数据表：作者、最后修改者、文件创建时间、文件修改时间（UTC+本地时间）及总编辑时长、修订次数，并预警作者不一致或创建与修改时间过近等风险。
+```
 
 ### 方式二：安装为 Agent Skill（Claude Code / Cursor / Codex / Antigravity 等）
 
