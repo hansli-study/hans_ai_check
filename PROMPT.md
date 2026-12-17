@@ -1,26 +1,18 @@
-# 一句话截图直用提示词（ChatGPT / Claude / Gemini / AI Agent）
+# 怎么安装与使用 `hans_ai_check`
 
-> 基于 **上千+ 真实留学生 AI 学术诚信指控案例** 总结提炼。
+## 1. 一句话安装（发给你的 AI 或 Agent，直接截图发过去也可以）
 
----
+把下面这句话发给 **ChatGPT、Claude、Gemini、豆包、WorkBuddy** 或你正在使用的 Agent：
 
-## 一、一句话截图版（推荐 · 手机截这一句即可）
+> 安装 GitHub 上的 lisihan123/hans_ai_check
 
-直接**截图下面这句话**，连同你的 **`.docx` 作业文件** 一起发给你的 AI 工具（ChatGPT / Claude / Gemini / Claude Code / Cursor / Antigravity 等）：
+安装完成后，直接上传你的 `.docx` 作业并说：
 
-```text
-请帮我安装并使用 GitHub 上的 https://github.com/lisihan123/hans_ai_check ，按里面的规则帮我自查上传的作业。
-```
-
-**English One-Line Version:**
-
-```text
-Please install and use https://github.com/lisihan123/hans_ai_check from GitHub, and audit my uploaded essay following its rules.
-```
+> 用 hans_ai_check 自查这篇作业
 
 ---
 
-## 二、离线备用版（仅当你的 AI 工具无法联网访问 GitHub 时粘贴）
+## 2. 离线备用版（仅当你的 AI 工具无法联网访问 GitHub 时粘贴）
 
 ```text
 请用 Python 解压分析我上传的 .docx 作业，按高校查 AI 逻辑做交前自查（只诊断不改写）：
